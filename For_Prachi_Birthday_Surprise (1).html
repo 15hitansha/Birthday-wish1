@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prachi 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:22px;
+  display:grid; place-items:center; overflow-x:hidden;
+  font-family:Georgia,'Times New Roman',serif;
+  background:linear-gradient(135deg,#ffd9e8,#fff0e6,#eadcff);
+  color:#63364f;
+}
+.card{
+  width:min(100%,560px); text-align:center; padding:34px 25px;
+  border:1px solid #ffffffb8; border-radius:28px;
+  background:#ffffffd9; box-shadow:0 18px 55px #9d557533;
+}
+.top{font: bold 14px Arial,sans-serif; letter-spacing:3px;color:#c65b8c}
+h1{font-size:clamp(34px,8vw,52px); color:#d94f89; margin:12px 0}
+.sub{font:17px/1.7 Arial,sans-serif}
+button{
+  border:0; border-radius:30px; padding:15px 25px; margin-top:22px;
+  background:#df5c91;color:white;font-size:16px;font-weight:bold;
+  cursor:pointer;box-shadow:0 7px 18px #df5c9145
+}
+button:hover{transform:translateY(-2px);background:#c9437b}
+#letter{display:none;margin-top:27px;text-align:left;line-height:1.85;font:16px/1.85 Arial,sans-serif}
+#letter h2{text-align:center;color:#d94f89;font-family:Georgia,serif}
+.signature{text-align:center;color:#d94f89;font-weight:bold;font-size:19px}
+.heart{position:fixed;bottom:-35px;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.small{font:13px Arial,sans-serif;color:#a36b86;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">A LITTLE SURPRISE FOR YOU</div>
+  <div style="font-size:48px;margin-top:12px">🎀🌷🎂</div>
+  <h1>Happy Birthday, Prachi!</h1>
+  <p class="sub">To my childhood bestie — a special wish for someone who has been part of my story for so long. 💗</p>
+  <button id="openBtn" onclick="openLetter()">Open your birthday letter 💌</button>
+
+  <section id="letter">
+    <h2>Dear Prachi, ❤️</h2>
+    <p>Happy Birthday to my forever childhood bestie! 🥹💕</p>
+    <p>We've shared so many little moments, silly laughs and memories over the years. No matter how much life changes or how busy we get, those memories will always mean so much to me.</p>
+    <p>I'm genuinely grateful to have you in my life. I hope this new year brings you all the happiness, love, success and beautiful surprises you deserve. May you always have reasons to smile, courage to follow your dreams and people around you who make you feel loved.</p>
+    <p>Thank you for being a part of my childhood and for holding such a special place in my heart. Here's to many more memories, laughs and years of friendship. 🫶</p>
+    <p class="signature">Love you, bestie. Happy Birthday! 💗🎉</p>
+  </section>
+  <div class="small">Made with love, just for you ✨</div>
+</main>
+<script>
+function openLetter(){
+  document.getElementById('letter').style.display='block';
+  document.getElementById('openBtn').style.display='none';
+  const symbols=['💗','💕','❤️','🌸','✨'];
+  for(let i=0;i<35;i++){
+    const el=document.createElement('span');
+    el.className='heart';
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(16+Math.random()*18)+'px';
+    el.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8500);
+  }
+}
+</script>
+</body>
+</html>
