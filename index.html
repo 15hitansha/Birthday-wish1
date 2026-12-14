@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Prachi ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4, #dda0dd);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 35px 20px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(120,0,60,0.2);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px #d63384;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.intro {
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+button {
+    background: #ff1493;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c71585;
+    transform: scale(1.08);
+}
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#surprise h2 {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+#surprise p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+    z-index: 10;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday Prachi! 🎂</h1>
+
+    <div class="cake">🎂</div>
+
+    <div class="intro">
+        Today is not an ordinary day... ❤️<br>
+        It's the birthday of someone very special!<br>
+        My childhood best friend, Prachi! 🥰
+    </div>
+
+    <h2>🎉 Make a wish! 🎉</h2>
+
+    <p>You deserve all the happiness in this world!</p>
+
+    <button onclick="showSurprise()">
+        Click for Your Special Surprise 💝
+    </button>
+
+    <div id="surprise">
+        <h2>💗 Dear Prachi 💗</h2>
+
+        <p>
+            Happy Birthday to my beautiful childhood bestie! 🥹❤️
+            <br><br>
+            From childhood memories to all our crazy moments,
+            every memory with you is precious to me.
+            <br><br>
+            Thank you for being such a wonderful part of my life.
+            No matter how much time passes or how far life takes us,
+            you will always have a special place in my heart.
+            <br><br>
+            I wish you endless happiness, success, love and beautiful
+            moments. May all your dreams come true!
+            <br><br>
+            Never stop smiling, never change yourself,
+            and always remember how special you are!
+            <br><br>
+            Love you so much, bestie! 🫂💕
+            <br><br>
+            Forever childhood best friends! ♾️
+        </p>
+
+        <h1>🎀 Love You Prachi! 🎀</h1>
+    </div>
+
+    <div class="footer">
+        Made with lots of love ❤️<br>
+        From your bestie 💕
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+
+    document.querySelector("button").innerText =
+        "Your Surprise is Unlocked! 💗";
+
+    for (let i = 0; i < 40; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const emojis = ["❤️", "💕", "💗", "💖", "🌸", "✨"];
+    heart.innerText = emojis[
+        Math.floor(Math.random() * emojis.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+// Continuously floating decorations
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
